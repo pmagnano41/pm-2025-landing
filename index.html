@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PM_2025_bot — AI Project‑Management Tutor on Telegram</title>
+  <meta name="description" content="PM_2025_bot is an AI tutor for real‑world project management & exam prep (PMBOK, PRINCE2, ISO 21502). Learn with lessons, quizzes, and EVM tools — right in Telegram." />
+  <meta property="og:title" content="PM_2025_bot — AI Project‑Management Tutor on Telegram" />
+  <meta property="og:description" content="Lessons, quizzes, EVM calculator, and on‑demand Q&A. Try it now on Telegram." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://t.me/PM_2025_bot" />
+  <meta property="og:image" content="/og-image.png" />
+  <link rel="icon" href="/favicon.ico" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #121a33;
+      --text: #e9eef9;
+      --muted: #b9c3da;
+      --brand: #6aa7ff;
+      --accent: #87f1ff;
+      --ok: #19d68a;
+      --warn: #f1b84b;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji"; color: var(--text); background: radial-gradient(1200px 600px at 10% 0%, #12204a, transparent), radial-gradient(1200px 800px at 100% 20%, #1d0b36, transparent), var(--bg); }
+    a { color: var(--accent); text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 0; }
+    .logo { display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.2px; }
+    .logo-badge { width:36px; height:36px; border-radius:10px; background: linear-gradient(135deg, var(--brand), #9fd3ff); box-shadow: var(--shadow); display:grid; place-items:center; color:#00122b; font-weight:900; }
+    .btn { display:inline-flex; align-items:center; gap:10px; padding:12px 18px; border-radius:12px; background: var(--brand); color:#051127; font-weight:700; box-shadow: var(--shadow); transition: transform .08s ease, filter .2s ease; }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .btn.secondary { background: transparent; color: var(--text); border:1px solid rgba(255,255,255,.15); }
+    .hero { display:grid; grid-template-columns: 1.2fr .8fr; gap:36px; align-items:center; padding: 40px 0 24px; }
+    .card { background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.00)); border: 1px solid rgba(255,255,255,.12); border-radius: 18px; box-shadow: var(--shadow); }
+    .hero .pitch { padding: 28px; }
+    h1 { font-size: clamp(28px, 5vw, 46px); line-height:1.1; margin: 0 0 14px; letter-spacing:.2px; }
+    .subtitle { color: var(--muted); font-size: clamp(15px, 1.5vw, 18px); margin-bottom: 22px; }
+    .cta-row { display:flex; gap:12px; flex-wrap:wrap; margin-top: 10px; }
+    .dash { padding: 16px; display:grid; gap:12px; }
+    .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .kpi { background: var(--card); border-radius:12px; padding:12px; text-align:center; border:1px solid rgba(255,255,255,.08); }
+    .kpi .v { font-weight:800; font-size:22px; }
+    .section { padding: 56px 0; }
+    .grid { display:grid; grid-template-columns: repeat(3,1fr); gap:18px; }
+    .feature { padding:18px; border-radius:14px; background: var(--card); border:1px solid rgba(255,255,255,.08); }
+    h2 { font-size: 28px; margin:0 0 18px; }
+    h3 { font-size: 18px; margin:0 0 8px; }
+    .how { display:grid; grid-template-columns: repeat(3,1fr); gap:18px; }
+    .step { padding:18px; border-radius:14px; background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); border:1px solid rgba(255,255,255,.12); }
+    .pricing { display:grid; grid-template-columns: repeat(3,1fr); gap:18px; }
+    .price { padding:20px; border-radius:16px; background: var(--card); border:1px solid rgba(255,255,255,.10); }
+    .price h3 { font-size:20px; }
+    .price .amt { font-size:34px; font-weight:800; }
+    .list { margin:12px 0 0; padding:0 0 0 18px; color: var(--muted); }
+    .faq { display:grid; grid-template-columns: 1fr 1fr; gap:18px; }
+    .qa { padding:18px; border-radius:12px; background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); border:1px solid rgba(255,255,255,.12); }
+    footer { padding: 30px 0 50px; color: var(--muted); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    .tiny { font-size: 12px; color: #a9b4cc; }
+    @media (max-width: 920px) { .hero { grid-template-columns: 1fr; } .grid, .how, .pricing, .faq, .kpis { grid-template-columns: 1fr; } }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PM_2025_bot",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Telegram",
+    "description": "AI tutor for project management with lessons, quizzes, and EVM tools in Telegram.",
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "EUR",
+      "price": "9.90"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="logo-badge">PM</div>
+        <div>PM_2025_bot <span class="tiny">• AI Project‑Management Tutor</span></div>
+      </div>
+      <nav>
+        <a class="btn secondary" href="#features">Features</a>
+        <a class="btn secondary" href="#pricing">Pricing</a>
+        <a class="btn" href="https://t.me/PM_2025_bot" target="_blank" rel="noopener">Open in Telegram</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="card pitch">
+        <h1>Master Project Management — inside Telegram</h1>
+        <p class="subtitle">PM_2025_bot gives you concise answers, mini‑lessons, quizzes, and an EVM calculator. Based on PMBOK®, PRINCE2®, and ISO 21502 principles.
+        </p>
+        <div class="cta-row">
+          <a class="btn" href="https://t.me/PM_2025_bot" target="_blank" rel="noopener">➤ Try PM_2025_bot</a>
+          <a class="btn secondary" href="#pricing">See Pricing</a>
+        </div>
+      </div>
+      <div class="card dash" aria-label="Demo preview">
+        <div class="kpis">
+          <div class="kpi"><div class="v">/lesson</div><div class="tiny">Lesson cards</div></div>
+          <div class="kpi"><div class="v">/quiz</div><div class="tiny">MCQs w/ answers</div></div>
+          <div class="kpi"><div class="v">/calc</div><div class="tiny">EVM instantly</div></div>
+        </div>
+        <div class="card" style="padding:16px;">
+          <div class="tiny" style="opacity:.8">Example</div>
+          <pre style="margin:6px 0 0; white-space:pre-wrap; color:#dce6ff">You: Give me a change control process with a tiny table.
+PM_2025_bot: 1) Submit CR → 2) Triage → 3) Impact (scope/schedule/cost/risk/benefits) → 4) CAB decision → 5) Update baselines → 6) Communicate.
+| Field | Value |
+| ID | CR‑017 |
+| Status | Approved |
+| Impacts | +2 weeks; +€12k |
+| Owner | PMO |
+          </pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <h2>Why PM_2025_bot</h2>
+      <div class="grid">
+        <div class="feature">
+          <h3>Focused PM brain</h3>
+          <p>Covers governance, planning, delivery control, EVM, agile/hybrid, procurement, comms, and stakeholders.</p>
+        </div>
+        <div class="feature">
+          <h3>Actionable outputs</h3>
+          <p>Step‑by‑step answers, small tables, checklists, and numeric EVM examples you can copy into reports.</p>
+        </div>
+        <div class="feature">
+          <h3>Fast & private</h3>
+          <p>Lives in Telegram. No new apps. Your chat stays between you and the bot.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>How it works</h2>
+      <div class="how">
+        <div class="step"><strong>1. Open</strong><br/>Tap <a href="https://t.me/PM_2025_bot" target="_blank" rel="noopener">t.me/PM_2025_bot</a> and press <em>Start</em>.</div>
+        <div class="step"><strong>2. Learn</strong><br/>Use <code>/lesson</code>, <code>/quiz</code>, or ask anything (e.g., “Create a stakeholder comms plan”).</div>
+        <div class="step"><strong>3. Apply</strong><br/>Copy answers into your charter, plans, or reports. Iterate fast.</div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <h2>Pricing</h2>
+      <div class="pricing">
+        <div class="price">
+          <h3>Free</h3>
+          <div class="amt">€0</div>
+          <ul class="list">
+            <li>Questions (fair use)</li>
+            <li>Lesson cards</li>
+            <li>EVM calculator</li>
+          </ul>
+          <div style="margin-top:14px"><a class="btn" href="https://t.me/PM_2025_bot" target="_blank" rel="noopener">Start free</a></div>
+        </div>
+        <div class="price" style="outline:2px solid rgba(135,241,255,.25)">
+          <h3>Pro</h3>
+          <div class="amt">€9.90<span class="tiny">/mo</span></div>
+          <ul class="list">
+            <li>Unlimited Q&A</li>
+            <li>Full quizzes & explanations</li>
+            <li>Priority responses</li>
+          </ul>
+          <div style="margin-top:14px"><a class="btn" href="#subscribe" id="subscribeBtn">Subscribe</a></div>
+        </div>
+        <div class="price">
+          <h3>Team</h3>
+          <div class="amt">From €199<span class="tiny">/mo</span></div>
+          <ul class="list">
+            <li>Company bot & branding</li>
+            <li>Tailored lessons</li>
+            <li>Basic usage report</li>
+          </ul>
+          <div style="margin-top:14px"><a class="btn secondary" href="#contact" id="contactBtn">Contact sales</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>FAQ</h2>
+      <div class="faq">
+        <div class="qa"><strong>Is this the same as ChatGPT?</strong><br/>It uses similar AI under the hood, but the tutor is focused and structured for PM tasks, with commands and calc tools.</div>
+        <div class="qa"><strong>Does it cite standards?</strong><br/>Yes — it references PMBOK®, PRINCE2®, and ISO 21502 concepts (no copyrighted excerpts).</div>
+        <div class="qa"><strong>Is my data private?</strong><br/>Your Telegram chat lives in your account. The bot stores minimal data for quality (e.g., last topic). You can request deletion.</div>
+        <div class="qa"><strong>What if I don’t use Telegram?</strong><br/>You can install Telegram free on iOS/Android/macOS/Windows and access the bot instantly.</div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> PM_2025_bot</div>
+      <div class="tiny">Made for practitioners. Not affiliated with PMI®, AXELOS®, or ISO.</div>
+      <div class="tiny"><a href="#" id="termsLink">Terms</a> • <a href="#" id="privacyLink">Privacy</a></div>
+    </footer>
+  </div>
+
+  <!-- Replace these JS handlers with your real Stripe/checkout links when ready -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('subscribeBtn')?.addEventListener('click', function(e){
+      e.preventDefault();
+      alert('Connect this button to Stripe or Telegram Payments. For now it’s a placeholder.');
+    });
+    document.getElementById('contactBtn')?.addEventListener('click', function(e){
+      e.preventDefault();
+      window.location.href = 'mailto:contact@example.com?subject=PM_2025_bot%20Team%20Plan';
+    });
+  </script>
+</body>
+</html>
